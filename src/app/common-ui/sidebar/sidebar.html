@@ -1,0 +1,50 @@
+<img
+  src="/assets/svg/logo-small.svg"
+  alt="logo"
+  class="ml16 mb20"
+>
+
+<nav>
+  <ul class="main-menu-list">
+    <li *ngFor="let menuItem of menuItems">
+      <button class="menu-item">
+        <svg [icon]="menuItem.icon"></svg>
+        <span>{{menuItem.label}}</span>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<p class="medium-text mb20">Подписчики</p>
+
+@for(profile of subscribers(); track profile.id) {
+  <app-subscriber-card [profile]="profile"/>
+}
+
+
+<div class="mt20 to-subscribers">
+  <a
+    [routerLink]="['/subscribers']"
+    class="to-subscribers-link medium-text"
+    >
+   Все подписчики
+  </a>
+  <svg icon="arrow" class="to-subscribers-icon"></svg>
+</div>
+
+
+<footer class="sidebar__footer">
+@if(me(); as me) {
+  @if(me.avatarUrl) {
+    <img [src]="me.avatarUrl | imgUrl" [alt]="">
+  } @else {
+    <img src="/assets/svg/account_circle.svg" alt="">
+  }
+
+  <div class="medium-text username-text">{{me.username}}</div>
+  <a [routerLink]="['settings']" class="settings-button">
+    <svg icon="settings"></svg>
+  </a>
+
+}
+</footer>
