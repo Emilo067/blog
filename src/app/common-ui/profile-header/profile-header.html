@@ -1,0 +1,12 @@
+@if(profile(); as profile) {
+  @if(profile.avatarUrl) {
+    <img [src]="profile.avatarUrl | imgUrl" [alt]="">
+  } @else {
+    <img src="/assets/svg/account_circle.svg" alt="">
+  }
+
+  <div class="username-and-name">
+    <h1 class="h4 mb4">{{profile.firstName}} {{profile.lastName}}</h1>
+    <span>{{profile.username}}</span>
+  </div>
+}

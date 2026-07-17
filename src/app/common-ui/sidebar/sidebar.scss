@@ -12,6 +12,7 @@
 }
 
 .menu-item {
+  text-decoration: none;
   padding: 16px 12px;
   cursor: pointer;
   border: none;
@@ -90,5 +91,23 @@
   svg {
     width: 13px;
     height: 13px;
+    color: var(--primary-color);
   }
+}
+
+.subscriber-avatar-btn {
+  width: 36px;
+  height: 36px;
+
+  img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+}
+
+.subscribers-wrapper {
+  display: grid;
+  grid-auto-flow: column;
+  grid-gap: 6px;
 }
