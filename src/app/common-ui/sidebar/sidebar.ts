@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { SvgIcon } from '../svg-icon/svg-icon';
 import { NgForOf } from '@angular/common';
 import { SubscriberCard } from './subscriber-card/subscriber-card';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ProfileService } from '../../data/services/profile.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
@@ -10,7 +10,7 @@ import { ImgUrlPipe } from '../../helpers/pipes/img-url.pipe';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [SvgIcon, NgForOf, RouterLink, ImgUrlPipe, SubscriberCard],
+  imports: [SvgIcon, NgForOf, RouterLink, ImgUrlPipe, SubscriberCard, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })

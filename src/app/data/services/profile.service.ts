@@ -9,9 +9,11 @@ import { map, tap } from 'rxjs';
 })
 export class ProfileService {
   private http = inject(HttpClient);
-
   private baseURL = 'https://icherniakov.ru/yt-course';
+  private profilesSignal = signal<Profile[] | null>(null)
+  public readonly profiles = this.profilesSignal.asReadonly()
   me = signal<Profile | null>(null);
+
 
   getSubscribersShortList(countAmount = 3) {
     return this.http
@@ -41,5 +43,13 @@ export class ProfileService {
     const fd = new FormData();
     fd.append('image', file);
     return this.http.post(`${this.baseURL}/account/upload_image`, fd);
+  }
+
+  filterProfiles(params: Record<string, any>) {
+    return this.http.get<Pageble<Profile>>(`${this.baseURL}/account/accounts`,
+      {params}
+      ).pipe(
+        tap(res => this.profilesSignal.set(res.items))
+    )
   }
 }

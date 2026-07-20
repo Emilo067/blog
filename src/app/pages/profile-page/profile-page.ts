@@ -18,12 +18,13 @@ export class ProfilePage {
   private profileService = inject(ProfileService);
   private route = inject(ActivatedRoute);
 
+  private me$ = toObservable(this.profileService.me);
   subscribers = toSignal(this.profileService.getSubscribersShortList(5));
 
   profile = toSignal(
     this.route.params.pipe(
       switchMap(({ id }) => {
-        if (id === 'me') return toObservable(this.profileService.me);
+        if (id === 'me') return this.me$;
 
         return this.profileService.getAccount(id);
       }),
